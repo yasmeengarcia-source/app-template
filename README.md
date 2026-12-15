@@ -7,7 +7,8 @@
 🦸 Yasmeen Garcia
 🦹 Catalina Mejia Beas
 
-🌐 App: <https://yasmeengarcia-source.github.io/app-template/>
+🌐 App: <https://nature.datahub.berkeley.edu/user/yasmeengarcia/proxy/8000/>
+
 
 The conversation about AI is so divided no matter what setting you're in. People don't like AI due to the environmental costs while others say it's an amazing learning tool that helps. Someone mentioned they only use AI for learning and decided that if the future was going to be AI-dependent or see it as a more daily occurence, then they'd want to learn with it instead of being "left behind". I do think about how AI would play out in the workforce, some people saying they'd be jobless. However, I think people still value human interactions, and especiallly now more than ever when everything has shifted to AI.
 
