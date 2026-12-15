@@ -4,8 +4,8 @@
 
 ## Team Members
 
-🦸
-🦹
+🦸 Yasmeen Garcia
+🦹 Catalina Mejia Beas
 
 <!-- Replace with a link to your published app. -->
 🌐 App: <https://espm-157.github.io/app-template/>
@@ -33,9 +33,13 @@ In this module you take an analysis from one of the earlier modules and turn it 
 interactive app that a reader outside the class could use. You are in charge of the parts
 that the earlier modules set up for you: dependencies, tests, deployment and the license.
 
-The starter app in [`web/`](web/) is deliberately small. It reads the Our World in Data
-CO₂ file from the climate module with DuckDB, offers two dropdowns and a slider, and draws
-a line chart with Observable Plot. Replace it with your own.
+This project is an interactive guide to 25 trees from the UC Berkeley Forest Science Tree
+Trail PDF. Search for a species, filter to stops with mapped locations, or
+select a stop to read its field note. Explore the campus on interactive Esri World Imagery
+satellite tiles; no API key is needed. Stops 1–17 and 19–25, plus stop 18’s Campanile pin, use
+coordinates supplied by the user; other guide landmark positions are approximate. These are not a
+current tree inventory. See
+[`design.md`](design.md) for sources, tests, and limits.
 
 ### Streamlit and client-side apps
 
@@ -134,3 +138,6 @@ one in `web/`. A GitHub Pages site is public even when its repository is private
 ## Links
 
 [🌐 Course Website](https://espm-157.carlboettiger.info/)
+
+AI use: a coding assistant helped implement the app and its tests; the source notes and
+location limits were checked against the linked UC Berkeley tree-trail guide.

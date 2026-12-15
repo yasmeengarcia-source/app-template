@@ -3,44 +3,99 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Carbon dioxide emissions</title>
+    <meta name="theme-color" content="#f3f6f1" />
+    <meta name="description" content="Explore the trees in UC Berkeley's Forest Science Tree Trail." />
+    <title>Berkeley Campus Trees</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="style.css" />
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <main>
-      <h1>Carbon dioxide emissions</h1>
-      <p>
-        Choose a country and a measure to see how its fossil carbon dioxide
-        emissions have changed. The data come from
-        <a href="https://github.com/owid/co2-data">Our World in Data</a>, the
-        same file we used in the climate module.
-      </p>
+    <main class="app-shell">
+      <header class="masthead">
+        <a class="wordmark" href="#top" aria-label="Berkeley Campus Trees home">
+          <span class="wordmark-mark" aria-hidden="true">B</span>
+          <span>UNIVERSITY OF CALIFORNIA<br /><strong>BERKELEY</strong></span>
+        </a>
+        <span class="edition">A CAMPUS FIELD GUIDE</span>
+      </header>
 
-      <form id="controls">
-        <label>
-          Country
-          <select id="country"></select>
-        </label>
-        <label>
-          Measure
-          <select id="measure">
-            <option value="co2">Annual emissions</option>
-            <option value="co2_per_capita">Emissions per person</option>
-            <option value="share_global_co2">Share of global emissions</option>
-            <option value="cumulative_co2">Cumulative emissions</option>
-          </select>
-        </label>
-        <label>
-          First year <output id="start-label"></output>
-          <input id="start" type="range" min="1850" max="2020" step="10" value="1950" />
-        </label>
-      </form>
+      <section class="intro" id="top" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">FOREST SCIENCE TREE TRAIL · 25 STOPS</p>
+          <h1 id="page-title">Berkeley Campus <em>Trees</em></h1>
+          <p class="intro-copy">Follow the historic campus tree trail, look up a species, and explore the places named in its guide.</p>
+        </div>
+        <div class="guide-stamp" aria-label="25 species in the trail guide">
+          <span class="stamp-number">25</span>
+          <span class="stamp-label">TRAIL<br />SPECIES</span>
+        </div>
+      </section>
 
-      <figure>
-        <div id="chart"><p id="status">Loading data…</p></div>
-        <figcaption id="caption"></figcaption>
-      </figure>
+      <section class="explorer" aria-label="Tree trail explorer">
+        <div class="map-column">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CAMPUS AT A GLANCE</p>
+              <h2>Guide locations</h2>
+            </div>
+            <span class="map-count" id="map-count"></span>
+          </div>
+          <div class="map-toolbar">
+            <span class="map-layer-badge">ESRI</span>
+            <span class="map-layer-name">World Imagery</span>
+            <span id="map-provider-status" aria-live="polite">Loading satellite imagery…</span>
+          </div>
+          <div class="map-frame">
+            <div id="map" role="application" aria-label="Interactive Esri satellite map of UC Berkeley"></div>
+            <p id="map-status" class="map-status" role="status">Loading Esri World Imagery…</p>
+          </div>
+          <p class="map-note">Stops 1–17 and 19–25, plus stop 18’s Campanile location, use user-supplied coordinates; other guide landmark positions are approximate.</p>
+          <section class="unplaced-section" aria-labelledby="unplaced-title">
+            <div class="unplaced-heading">
+              <h3 id="unplaced-title">Stops without a mapped location</h3>
+              <span id="unplaced-count" class="map-count"></span>
+            </div>
+            <div id="unplaced-stops" class="unplaced-stops" role="group" aria-label="Trail stops without a mapped location"></div>
+          </section>
+          <div class="selected-tree" id="tree-detail" aria-live="polite"></div>
+        </div>
+
+        <aside class="trail-panel" aria-labelledby="trail-title">
+          <div class="trail-heading">
+            <div>
+              <p class="eyebrow">THE FIELD NOTES</p>
+              <h2 id="trail-title">Trail stops</h2>
+            </div>
+            <span id="result-count" class="result-count"></span>
+          </div>
+          <form id="filters" role="search">
+            <label class="search-label" for="search">Find a tree</label>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
+              <input id="search" type="search" placeholder="Name or scientific name" autocomplete="off" />
+              <button id="clear-search" type="button" aria-label="Clear search" title="Clear search">×</button>
+            </div>
+            <label class="filter-label" for="location-filter">Show</label>
+            <select id="location-filter">
+              <option value="all">All 25 trail stops</option>
+              <option value="located">Stops with mapped locations</option>
+            </select>
+          </form>
+          <div id="tree-list" class="tree-list" role="list" aria-label="Tree trail stops"></div>
+          <p id="empty-state" class="empty-state" hidden>No trail stops match. Try another name or clear the search.</p>
+        </aside>
+      </section>
+
+      <footer class="sources">
+        <div>
+          <p class="eyebrow">SOURCE NOTES</p>
+          <p>Species and location descriptions are drawn from the <a href="http://gif.berkeley.edu/documents/UCB%20Forestry%20Tree%20Trail.pdf">UC Berkeley Forest Science Tree Trail</a>. The campus overview is based on named landmarks in the guide, not a current tree inventory.</p>
+          <p>Imagery: Esri World Imagery, with sources and attribution shown on the map. Approximate landmark references use <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. The older <a href="https://creeks.berkeley.edu/sites/default/files/publications/treesoftheberkeleycampus.pdf">Trees of the Berkeley Campus</a> booklet is also provided for further reading.</p>
+        </div>
+        <span class="source-seal" aria-hidden="true">UC<br />BERKELEY</span>
+      </footer>
     </main>
   </body>
 </html>

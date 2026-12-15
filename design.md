@@ -1,39 +1,58 @@
 # Design document
 
-Replace each prompt below with a few sentences. Keep this file up to date as the app changes.
-
 ## Readers
 
-Who is the app for, and what question will they bring to it?
+Campus visitors, students, and anyone curious about Berkeley's trees can look up a species
+from the Forest Science Tree Trail and explore the named places on Esri World Imagery.
+The map is not a current tree inventory or navigation map.
 
 ## Data
 
-Which module does the app build on? Link each data source the app reads, and say how large
-it is and whether the browser can read it directly.
+The app's 25 trail species, selected natural-history notes, and eight stops with described
+locations come from the [UC Berkeley Forest Science Tree Trail PDF](http://gif.berkeley.edu/documents/UCB%20Forestry%20Tree%20Trail.pdf)
+(4 pages). The [Trees of the Berkeley Campus booklet](https://creeks.berkeley.edu/sites/default/files/publications/treesoftheberkeleycampus.pdf)
+(52 scanned pages) is linked for further reading; it is not parsed as app data. Esri World
+Imagery is served from Esri's public ArcGIS tile endpoint and works without an API key.
+Leaflet renders and navigates the tiles. Eight landmark descriptions come from the trail
+guide; stops 1–17 and 19–25, plus stop 18's Campanile pin, use coordinates supplied by the app
+user. The other guide landmark anchors are approximate, not surveyed tree coordinates.
 
 ## Interactions
 
-List each control (dropdown, slider, map click, text box and so on), what the reader changes
-with it, and what in the app changes in response.
+The search field matches common names, scientific names, notes, and described locations.
+Leaflet provides map pan and zoom over the Esri satellite layer. The location dropdown
+shows all 25 stops or only the twenty-five mapped locations. Selecting a stop in the list or
+a map pin updates the detail panel. Search results filter the list and pins.
 
 ## Path
 
-Which of the three paths in the README did you choose, and why?
+Path 1, a static web app, keeps the explorer easy to publish on GitHub Pages. The browser
+requests public Esri imagery tiles directly, without a server or API key.
 
 ## Dependencies
 
-List each library the app uses, its version, and what it does. Say why you needed it.
+Leaflet 1.9.4 (loaded from unpkg) provides map rendering, pan/zoom, and markers. Esri's
+World Imagery tile service provides the satellite basemap; attribution is shown on the map.
+Approximate landmark coordinates were referenced against OpenStreetMap.
 
 ## Tests
 
-What do your tests in `tests/` check? What could still go wrong that they would not catch?
+`tests/test_app.py` checks Leaflet initialization and zoom, Esri tile loading, trail count,
+filtering, search, details, empty results, browser errors, and phone-width overflow. Tile
+responses are mocked for deterministic browser tests. The tests cannot verify the historic
+guide's facts against a modern inventory or establish exact tree positions.
 
 ## License
 
-Which license did you choose for your code, and why? Name the license of each data source,
-and say whether your app is allowed to use and redistribute it under those terms.
+The app code is offered under MIT; see `LICENSE`. Esri World Imagery is subject to Esri's
+service terms and is not redistributed by the app; the map includes required attribution.
+OpenStreetMap landmark references are © OpenStreetMap contributors under ODbL. The linked
+UC Berkeley PDFs do not state a reuse license in the documents. The app links to them and
+paraphrases short factual notes; it does not redistribute their scans or illustrations.
 
 ## Accessibility and layout
 
-How did you check that the app works on a phone, with a keyboard, and for a reader who cannot
-tell your colors apart?
+The interface uses native search/select controls and buttons, visible keyboard focus, text
+labels in addition to marker colors, and a single-column layout on narrow screens. The
+Playwright smoke test checks a 390 px-wide viewport; keyboard and screen-reader testing
+should also be done manually before publication.
