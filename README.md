@@ -35,7 +35,7 @@ In this module you take an analysis from one of the earlier modules and turn it 
 interactive app that a reader outside the class could use. You are in charge of the parts
 that the earlier modules set up for you: dependencies, tests, deployment and the license.
 
-This project is an interactive guide to 25 trees from the UC Berkeley Forest Science Tree Trail PDF. Search for a species, filter to stops with mapped locations, or select a stop to read its field note. Explore the campus on an interactive map. Inspired by New York City Tree Map, wanted to create an insightful way to show the variety of trees on the UC Berkeley campus.
+This project is an interactive guide to 25 trees from the UC Berkeley Forest Science Tree Trail PDF <http://gif.berkeley.edu/documents/UCB%20Forestry%20Tree%20Trail.pdf>. Search for a species, filter to stops with mapped locations, or select a stop to read its field note. Explore the campus on an interactive map. Inspired by New York City Tree Map, wanted to create an insightful way to show the variety of trees on the UC Berkeley campus.
 
 ### Streamlit and client-side apps
 
