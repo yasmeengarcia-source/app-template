@@ -8,7 +8,9 @@
 🦹 Catalina Mejia Beas
 
 <!-- Replace with a link to your published app. -->
-🌐 App: <https://espm-157.github.io/app-template/>
+🌐 App: <https://nature.datahub.berkeley.edu/user/yasmeengarcia/vscode/proxy/8001/>
+
+The conversation about AI is so divided no matter what setting you're in. People don't like AI due to the environmental costs while others say it's an amazing learning tool that helps. Someone mentioned they only use AI for learning and decided that if the future was going to be AI-dependent or see it as a more daily occurence, then they'd want to learn with it instead of being "left behind". I do think about how AI would play out in the workforce, some people saying they'd be jobless. However, I think people still value human interactions, and especiallly now more than ever when everything has shifted to AI.
 
 ## 🎓 Learning Objectives
 
@@ -33,13 +35,7 @@ In this module you take an analysis from one of the earlier modules and turn it 
 interactive app that a reader outside the class could use. You are in charge of the parts
 that the earlier modules set up for you: dependencies, tests, deployment and the license.
 
-This project is an interactive guide to 25 trees from the UC Berkeley Forest Science Tree
-Trail PDF. Search for a species, filter to stops with mapped locations, or
-select a stop to read its field note. Explore the campus on interactive Esri World Imagery
-satellite tiles; no API key is needed. Stops 1–17 and 19–25, plus stop 18’s Campanile pin, use
-coordinates supplied by the user; other guide landmark positions are approximate. These are not a
-current tree inventory. See
-[`design.md`](design.md) for sources, tests, and limits.
+This project is an interactive guide to 25 trees from the UC Berkeley Forest Science Tree Trail PDF. Search for a species, filter to stops with mapped locations, or select a stop to read its field note. Explore the campus on an interactive map. Inspired by New York City Tree Map, wanted to create an insightful way to show the variety of trees on the UC Berkeley campus.
 
 ### Streamlit and client-side apps
 
