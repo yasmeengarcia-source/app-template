@@ -8,6 +8,7 @@
 🦹 Catalina Mejia Beas
 
 🌐 App: <https://yasmeengarcia-source.github.io/app-template/>  
+<https://nature.datahub.berkeley.edu/user/yasmeengarcia/proxy/8000/>
 (published from `web/` by GitHub Pages; the JupyterHub link `make serve` prints is a private
 preview that stops when the server stops)
 
