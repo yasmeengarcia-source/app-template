@@ -44,7 +44,7 @@ def test_shows_all_trail_stops_and_documented_map_locations(app):
     expect(app.locator(".tree-row")).to_have_count(25)
     expect(app.locator("#map .tree-map-icon")).to_have_count(26)
     expect(app.locator("#map-count")).to_contain_text("25 located stops")
-    expect(app.locator('#map .leaflet-marker-icon[title*="user-provided coordinates"]')).to_have_count(25)
+    expect(app.locator('#map .leaflet-marker-icon[title*="user-provided coordinates" i]')).to_have_count(25)
     expect(app.locator("#unplaced-stops .unplaced-stop")).to_have_count(0)
 
 
